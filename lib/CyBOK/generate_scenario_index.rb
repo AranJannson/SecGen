@@ -17,6 +17,7 @@ scenarios_dir = "scenarios/labs"
 scenario_index_out = "#{ROOT_DIR}/README-CyBOK-Scenarios-Indexed.md"
 output_video_index = true
 scenario_type = "lab"
+index_title = "Lab"
 
 def usage
   Print.std "Usage:
@@ -25,6 +26,7 @@ def usage
    OPTIONS:
    --lab
    --ctf
+   --break-escape
 "
   exit
 end
@@ -33,6 +35,7 @@ opts = GetoptLong.new(
     ['--help', '-h', GetoptLong::NO_ARGUMENT],
     ['--lab', '-l', GetoptLong::NO_ARGUMENT],
     ['--ctf', '-c', GetoptLong::NO_ARGUMENT],
+    ['--break-escape', '-b', GetoptLong::NO_ARGUMENT],
 
 )
 # process option arguments
@@ -46,11 +49,19 @@ opts.each do |opt, arg|
     scenario_index_out = "#{ROOT_DIR}/README-CyBOK-Scenarios-Indexed.md"
     output_video_index = true
     scenario_type = "practical lab"
+    index_title = "Lab"
   when '--ctf'
     scenarios_dir = "scenarios/ctf"
     scenario_index_out = "#{ROOT_DIR}/README-CyBOK-CTF-Scenarios-Indexed.md"
     output_video_index = false
     scenario_type = "CTF"
+    index_title = "CTF"
+  when '--break-escape'
+    scenarios_dir = "scenarios/break_escape"
+    scenario_index_out = "#{ROOT_DIR}/README-CyBOK-Break-Escape-Scenarios-Indexed.md"
+    output_video_index = false
+    scenario_type = "Break Escape"
+    index_title = "Break Escape"
   else
     Print.err "Argument not valid: #{arg}"
     usage
